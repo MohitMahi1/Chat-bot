@@ -6,10 +6,13 @@ from pydantic import BaseModel, Field
 from langchain_core.messages import BaseMessage, HumanMessage
 from langgraph.checkpoint.memory import MemorySaver
 from langgraph.graph.message import add_messages
+from langchain_mistralai import ChatMistralAI
+
 
 load_dotenv()
 
-llm = init_chat_model("google_genai:gemini-2.5-flash-lite")
+# llm = init_chat_model("google_genai:gemini-2.5-flash-lite")
+llm = ChatMistralAI(model="mistral-small-latest")
 
 
 class ChatState(TypedDict):
